@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Gospel Artist | Divine Melodies Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fefaf5;
+            /* soft, warm light background */
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, 'Inter', sans-serif;
+            color: #2c2418;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* smooth container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.8rem 1.5rem 4rem;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            padding: 2rem 0 1rem;
+            border-bottom: 2px solid #f3e2cf;
+        }
+
+        .artist-name {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #b45f2b, #6a3e1a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #a16e3a;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .bio {
+            max-width: 680px;
+            margin: 1rem auto 0;
+            font-size: 1rem;
+            color: #4e3b2c;
+            background: #fff8f0;
+            padding: 1rem 1.8rem;
+            border-radius: 48px;
+            display: inline-block;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        /* ========== GOSPEL QUOTE / TESTIMONY SHORT ========== */
+        .faith-note {
+            text-align: center;
+            background: #f6ede4;
+            border-radius: 60px;
+            padding: 1rem 1.5rem;
+            margin: 2rem 0 2.8rem;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #7b4a2a;
+            border-left: 6px solid #d9b48b;
+            border-right: 6px solid #d9b48b;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ========== GALLERY GRID (5 IMAGES) ========== */
+        .gallery-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 2rem 0 1.5rem;
+            color: #5c371c;
+            letter-spacing: -0.3px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .gallery-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: #d9b48b;
+            margin: 0.6rem auto 0;
+            border-radius: 4px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0 3rem;
+        }
+
+        /* elegant card style for images */
+        .art-card {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid #f5e5d8;
+        }
+
+        .art-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        .image-wrapper {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            /* square consistent grid */
+            overflow: hidden;
+            background: #efe0d4;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+
+        .art-card:hover .image-wrapper img {
+            transform: scale(1.03);
+        }
+
+        .card-caption {
+            padding: 0.9rem 1rem 1.2rem;
+            text-align: center;
+            background: white;
+        }
+
+        .card-caption h4 {
+            font-weight: 600;
+            color: #684f36;
+            font-size: 1.05rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-caption p {
+            font-size: 0.8rem;
+            color: #8f735b;
+            font-style: italic;
+        }
+
+        /* ========== MUSIC & STORY SECTION ========== */
+        .ministry-section {
+            background: linear-gradient(120deg, #fff7ef, #fffcf5);
+            border-radius: 48px;
+            padding: 2rem 2rem;
+            margin: 3rem 0 2rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .section-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ministry-text {
+            flex: 2;
+            min-width: 240px;
+        }
+
+        .ministry-text h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #835e3d;
+            margin-bottom: 1rem;
+        }
+
+        .ministry-text p {
+            margin-bottom: 1rem;
+            color: #3e2f22;
+        }
+
+        .ministry-highlight {
+            background: #e8d9cd;
+            padding: 1rem 1.4rem;
+            border-radius: 36px;
+            display: inline-block;
+            font-weight: 500;
+            color: #4d2f17;
+            margin-top: 0.5rem;
+        }
+
+        .testimony-box {
+            flex: 1.2;
+            background: #ffffffd9;
+            border-radius: 32px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f3e0d0;
+        }
+
+        .testimony-box i {
+            font-size: 2.5rem;
+            color: #c28a5c;
+            opacity: 0.7;
+        }
+
+        .testimony-box p {
+            font-style: italic;
+            font-size: 1rem;
+            margin: 0.8rem 0;
+            font-weight: 450;
+        }
+
+        /* ========== SOCIAL & CONTACT STRIP ========== */
+        .connect-section {
+            text-align: center;
+            margin: 3rem 0 1rem;
+            padding: 1.5rem 0 1rem;
+        }
+
+        .connect-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #5e3c21;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            background: #f7ede4;
+            padding: 0.7rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 500;
+            text-decoration: none;
+            color: #8c5a35;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #e7d4c4;
+        }
+
+        .social-icon:hover {
+            background: #e8d9ce;
+            color: #4f2d12;
+            transform: scale(0.98);
+            border-color: #caa77f;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #b18b6b;
+            border-top: 1px solid #eedbcb;
+            padding-top: 2rem;
+        }
+
+        /* ========== RESPONSIVE (Mobile-first) ========== */
+        @media (max-width: 700px) {
+            .container {
+                padding: 1rem 1rem 2rem;
+            }
+
+            .artist-name {
+                font-size: 2.3rem;
+            }
+
+            .tagline {
+                font-size: 1rem;
+            }
+
+            .bio {
+                font-size: 0.9rem;
+                padding: 0.7rem 1rem;
+            }
+
+            .gallery-grid {
+                gap: 1rem;
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+
+            .ministry-text h3 {
+                font-size: 1.5rem;
+            }
+
+            .section-flex {
+                flex-direction: column;
+            }
+
+            .faith-note {
+                font-size: 0.9rem;
+                margin: 1rem 0 2rem;
+            }
+
+            .connect-section {
+                margin-top: 1.5rem;
+            }
+
+            .social-links {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                max-width: 320px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero {
+                margin-bottom: 2rem;
+            }
+        }
+
+        /* placeholder image style - will be replaced by actual images */
+        img {
+            background: #eedbcb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Hero section: no navbar, direct introduction -->
+        <div class="hero">
+            <h1 class="artist-name">Joes Imole</h1>
+            <div class="tagline">✨ Anointed Voice • Kingdom Worshipper ✨</div>
+            <div class="bio">
+                🕊️ Spreading hope through heaven-inspired melodies | Worship leader & psalmist
+            </div>
+        </div>
+
+        <!-- Short inspirational note (gospel flavor) -->
+        <div class="faith-note">
+            🎵 “Let everything that has breath praise the Lord — Psalm 150:6” 🎵<br>
+            My music is a testimony of grace, restoration, and unfailing love.
+        </div>
+
+        <!-- 5 Images Gallery (Gospel Artist portfolio) -->
+        <div style="text-align: center;">
+            <div class="gallery-title">Moments of Worship & Ministry</div>
+        </div>
+
+        <div class="gallery-grid" id="imageGallery">
+            <!-- Each image card: I'll provide placeholders, you replace src with actual 5 images -->
+            <!-- Image 1 -->
+            <div class="art-card">
+                <div class="image-wrapper">
+                    <img src="IMG_20260125_194744_882 (1).webp" alt="Gospel artist worship session" loading="lazy">
+                </div>
+                <div class="card-caption">
+                    <h4>🔥 Revival Night</h4>
+                    <p>Minister's in Songs</p>
+                </div>
+            </div>
+            <!-- Image 2 -->
+            <div class="art-card">
+                <div class="image-wrapper">
+                    <img src="IMG_20260125_194744_882.webp" alt="Studio recording gospel album">
+                </div>
+                <div class="card-caption">
+                    <h4>🎙️ "Grace Abounds" Album</h4>
+                    <p>Behind the scenes</p>
+                </div>
+            </div>
+            <!-- Image 3 -->
+            <div class="art-card">
+                <div class="image-wrapper">
+                    <img src="MR IMOLEAYO (2).jpg.jpeg" alt="Gospel outreach event">
+                </div>
+                <div class="card-caption">
+                    <h4>🙌 Streets of Hope</h4>
+                    <p>Grateful to God</p>
+                </div>
+            </div>
+            <!-- Image 4 -->
+            <div class="art-card">
+                <div class="image-wrapper">
+                    <img src="MR IMOLEAYO (3).jpg.jpeg" alt="Praise night with choir">
+                </div>
+                <div class="card-caption">
+                    <h4>✨ Elevation Praise</h4>
+                    <p>Kingdom Worshiper</p>
+                </div>
+            </div>
+            <!-- Image 5 -->
+            <div class="art-card">
+                <div class="image-wrapper">
+                    <img src="MR IMOLEAYO (4).jpg.jpeg" alt="Official album cover">
+                </div>
+                <div class="card-caption">
+                    <h4>📀 "Unshakable Joy"</h4>
+                    <p>Available on all platforms</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ministry & music story section (replaces separate navbar pages) -->
+        <div class="ministry-section">
+            <div class="section-flex">
+                <div class="ministry-text">
+                    <h3>🎧 The Heart Behind The Music</h3>
+                    <p>Joe's Imoleayo is a believer of christ. Praise and worship are the way he uses to minister in
+                        spirit and in truth. Rooted in scripture and the raw testimony of overcoming loss, each track
+                        carries a message of divine hope.</p>
+                    <!-- <p>With over 2 million streams across platforms, his latest single <strong>"Overflow
+                            (Live)"</strong> became a anthem of worship. Emmanuel believes gospel art is not
+                        entertainment — it's a ministry that heals and unites.</p>
+                    <div class="ministry-highlight">
+                        📢 Upcoming: "Revival Echoes" Tour – Fall 2025
+                    </div> -->
+                </div>
+                <div class="testimony-box">
+                    <i>🎤</i>
+                    <p>"I’ve seen God move through simple melodies. My greatest joy is when someone says — your song
+                        pulled me closer to the Father."</p>
+                    <span style="font-size:0.8rem; font-weight:500;">— Emmanuel Wells</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social connect (no navbar, just quick access) -->
+        <div class="connect-section">
+            <div class="connect-title">🌿 Booking & inquiries</div>
+            <div class="social-links">
+                <p class="social-icon">📱 TikTok: @joesimoleayo1</p>
+                <p class="social-icon">IG: @joes_imoleayo1</p>
+
+            </div>
+            <!-- <p style="margin-top: 1rem; font-size:0.85rem; color:#ab8a6a;">Booking & inquiries:
+                hello@emmanuelworship.com</p> -->
+        </div>
+
+        <div class="footer">
+            <p>© 2026 Joes Imoleayo | Gospel artist</p>
+        </div>
+    </div>
+
+    <!-- Small interactive note: I kept code simple but you can replace placeholder images easily -->
+</body>
+
+</html>
